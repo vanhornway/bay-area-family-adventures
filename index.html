@@ -1,18 +1,94 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
-    span.s1 {font-kerning: none}
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover family-friendly hiking trails in the Bay Area. Filter by distance, elevation, and find nearby coffee shops and halal restaurants.">
+  <meta name="theme-color" content="#0f172a">
+  <title>Bay Area Family Hikes - Discover Family-Friendly Trails</title>
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.1/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.1/dist/MarkerCluster.Default.css" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<p class="p1"><span class="s1">Distance</span></p>
-<p class="p1"><span class="s1">Elevation</span></p>
+  <!-- Map Container -->
+  <div id="map" role="application" aria-label="Interactive map of Bay Area family hiking trails"></div>
+  
+  <!-- Filter Panel -->
+  <aside class="panel" role="complementary" aria-label="Trail filters">
+    <div class="panel-header">
+      <h1 class="panel-title">Bay Area Family Hikes</h1>
+      <p class="panel-subtitle">Find your next adventure</p>
+    </div>
+    
+    <div class="filter-section">
+      <div class="filter-group">
+        <label for="search" class="filter-label">
+          <span class="filter-icon">🔍</span>
+          Search Trail
+        </label>
+        <input 
+          type="text" 
+          id="search" 
+          class="filter-input" 
+          placeholder="e.g., Jewel Lake..."
+          aria-label="Search trails by name"
+        >
+      </div>
+      
+      <div class="filter-group">
+        <label for="distance" class="filter-label">
+          <span class="filter-icon">📏</span>
+          Max Distance: <span id="distance-value" class="filter-value">10</span> mi
+        </label>
+        <input 
+          type="range" 
+          id="distance" 
+          class="filter-range" 
+          min="0" 
+          max="10" 
+          value="10"
+          aria-label="Filter by maximum distance"
+        >
+      </div>
+      
+      <div class="filter-group">
+        <label for="elevation" class="filter-label">
+          <span class="filter-icon">⛰️</span>
+          Max Elevation: <span id="elevation-value" class="filter-value">500</span> ft
+        </label>
+        <input 
+          type="range" 
+          id="elevation" 
+          class="filter-range" 
+          min="0" 
+          max="500" 
+          value="500"
+          aria-label="Filter by maximum elevation"
+        >
+      </div>
+    </div>
+    
+    <div class="filter-info">
+      <p class="info-text">💡 Tip: Adjust the filters to narrow down your search. Click on markers to see trail details.</p>
+    </div>
+  </aside>
+  
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle filters menu" aria-expanded="false">
+    <span class="menu-icon">☰</span>
+  </button>
+  
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.1/dist/leaflet.markercluster.js"></script>
+  
+  <!-- App Script -->
+  <script src="app.js"></script>
 </body>
 </html>
